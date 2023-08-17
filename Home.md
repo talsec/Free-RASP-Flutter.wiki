@@ -1,1 +1,3 @@
-Welcome to the Free-RASP-Flutter wiki!
+Welcome to freeRASP - a fast and easy-to-use library for securing your mobile application. To learn more about freeRASP and its features, check out [README](https://github.com/talsec/Free-RASP-Community). If you are interested in the full version or other products, visit the Talsec [webpage](https://www.talsec.app).
+
+If you have any suggestions for improvements or questions regarding freeRASP, feel free to open up a [new issue](https://github.com/talsec/Free-RASP-Flutter/issues) or contact us at [info@talsec.app](mailto:info@talsec.app).
