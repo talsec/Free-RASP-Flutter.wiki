@@ -1,5 +1,15 @@
 This page provides you all necessary information about [freeRASP integration](https://app.flutterflow.io/marketplace/item/hzraZYKu5ozPHaa06nDH) for [FlutterFlow](https://flutterflow.io/). Please read it carefully. If you have question, don't hesitate to [open an issue](https://github.com/talsec/Free-RASP-Flutter/issues/new/choose).
 
+# Integration video
+Check out the [integration video (6 minutes)](https://www.youtube.com/watch?v=39y5We3RDoA), but keep in mind that you might need to take a look at this page for some parts of the process.
+
+[![freeRASP for FlutterFlow integration video](https://img.youtube.com/vi/39y5We3RDoA/0.jpg)](https://www.youtube.com/watch?v=39y5We3RDoA)
+
+## Quick tips:
+* freeRASP works with Android and iOS. No web, no desktop. Don't worry, you don't need to adjust anything in your FlutterFlow project.
+* Integrate freeRASP **at the end** of your development cycle, as you'll need to [manually set minSdkVersion](https://github.com/talsec/Free-RASP-Flutter/wiki/FlutterFlow-Integration/_edit#android-minimal-sdk-level) to 23 (Android 6.0), which can't be done in FlutterFlow currently. You will need to export your code from FlutterFlow just for this adjustment.
+* You will need to add a **disclosure screen** and submit **privacy policy statement**, check the [Data Collection, Processing, and GDPR compliance](https://github.com/talsec/Free-RASP-Community/tree/master#data-collection-processing-and-gdpr-compliance) for more details
+
 # Integrating freeRASP
 
 In this section, you will implement the imported freeRASP Action.
@@ -14,7 +24,7 @@ In this section, you will implement the imported freeRASP Action.
 
 > ℹ️ In the **Set Function Arguments** section, you will find the configuration related arguments and several "onX" arguments. More about reactions in **[Handling threats](#handling-threats)** section.
 
-## Providing configuration
+## Providing configuration ([1:03](https://www.youtube.com/watch?v=39y5We3RDoA&t=63s))
 
 The freeRASP Action requires several arguments to be filled to function. Some data are related to specific platforms.
 
@@ -25,9 +35,9 @@ If you are developing the application exclusively for one platform, you can omit
 3. Click **Constant** to expand dropdown menu
 4. Select **Empty String**
 
-## Configuration parameters
+## Configuration parameters ([1:11](https://www.youtube.com/watch?v=39y5We3RDoA&t=71s))
 
-### watcherMail 
+### watcherMail
 
 `watcherMail` is an email address designated for receiving [security reports](#security-report). Ensure that the email address follows the strict `name@domain.com` format.
 
@@ -42,7 +52,7 @@ The Dev version of freeRASP is intended for usage during the development phase. 
 - Signing (`onAppIntegrity`)
 - Unofficial store (`onUnofficialStore`)
 
-### [Android] packageName
+### [Android] packageName ([1:35](https://www.youtube.com/watch?v=39y5We3RDoA&t=95s))
 
 `packageName` is a unique identifier for your Android application.
 
@@ -54,7 +64,7 @@ You can find `packageName` value for your application in FlutterFlow settings:
 
 > ❗️ Do **NOT** use solutions such as [package_info_plus](https://pub.dev/packages/package_info_plus) to provide value of package name! Package name has to be hardcoded.
 
-### [Android] signingCertHash
+### [Android] signingCertHash ([1:48](https://www.youtube.com/watch?v=39y5We3RDoA&t=108s))
 
 `signingCertHash` is a hash of the certificate of the key which was used to sign the application.
 
@@ -70,7 +80,7 @@ To add a store, add the package name of the store to the `supportedStore` list.
 
 > 💡 Google Play store and Huawei AppGallery are supported out of the box. You don't need to add them.
 
-### [iOS] bundleId
+### [iOS] bundleId ([2:29](https://www.youtube.com/watch?v=39y5We3RDoA&t=149s))
 
 `bundleId` is a unique identifier for your iOS application.
 
@@ -86,7 +96,7 @@ You can find your `teamId` on the Apple Developer portal:
 3. Scroll down to the **Membership details** section.
 4. Look for the line labeled "Team ID" - the value of your teamId will be displayed there.
 
-## Handling threats
+## Handling threats ([3:03](https://www.youtube.com/watch?v=39y5We3RDoA&t=183s))
 
 The freeRASP Action offers multiple callbacks for handling threats. A callback is an [Action](https://docs.flutterflow.io/actions/actions) that gets triggered when a threat is detected.
 
@@ -99,22 +109,12 @@ To implement callback:
 
 Visit our [GitHub Wiki Page | Threat Detection](https://github.com/talsec/Free-RASP-Community/wiki/Threat-detection) to learn more details about the performed checks and their importance for app security.
 
-# Security Report
-
-The Security Report is a weekly summary describing the application's security state and characteristics of the devices it runs on in a practical and easy-to-understand way.
-
-The report provides a quick overview of the security incidents, their dynamics, app integrity, and reverse engineering attempts. It contains info about the security of devices, such as OS version or the ratio of devices with screen locks and biometrics. Each visualization also comes with a concise explanation. 
-
-![Example of security report](https://raw.githubusercontent.com/talsec/Free-RASP-Community/master/visuals/dashboard.png) 
-
 # User Data Policies
 See the generic information about freeRASP data collection [here](https://github.com/talsec/Free-RASP-Community/tree/master#data-collection-processing-and-gdpr-compliance).
 
 Google Play [requires](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en) all app publishers to declare how they collect and handle user data for the apps they publish on Google Play. They should inform users properly of the data collected by the apps and how the data is shared and processed. Therefore, Google will reject the apps which do not comply with the policy.
 
-Apple has a [similar approach](https://developer.apple.com/app-store/app-privacy-details/) and specifies the types of collected data.
-
-You should also visit our [Android](https://github.com/talsec/Free-RASP-Android/) and [iOS](https://github.com/talsec/Free-RASP-iOS/) submodules to learn more about their respective data policies.
+Apple has a [similar approach](https://developer.apple.com/app-store/app-privacy-details/) and specifies the types of collected data. Check out [App Store User Data policy](https://github.com/talsec/Free-RASP-iOS/#step-4-app-store-user-data-policy) in the [iOS section](https://github.com/talsec/Free-RASP-iOS/) to ensure the compliance with App Store policies.
 
 # Limitations
 
@@ -147,7 +147,7 @@ To overcome these limitations, we recommend following these steps:
 2. Manually raise the SDK level in the `build.gradle` file to 23.
 3. Deploy application using Google Play Console.
 
-#### Raising SDK version
+#### Raising SDK version ([4:08](https://www.youtube.com/watch?v=39y5We3RDoA&t=248s))
 
 1. From root of your project, go to android > app > build.gradle
 2. In defaultConfig update minSdkVersion to at least 23 (Android 6.0) or higher
