@@ -1,4 +1,3 @@
-# freeRASP for Flutter
 
 freeRASP for Flutter is a mobile in-app protection and security monitoring SDK. It aims to cover the main aspects of RASP (Runtime App Self Protection) and application shielding.
 
